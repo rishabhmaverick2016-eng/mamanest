@@ -1,12 +1,12 @@
 /**
  * MamaNest - Core Application Logic
- * For Mama, Khush & Khwaish • With Love from Khushal
+ * A calm corner for Mama.
  */
 
 // State Management
 const state = {
   activeTab: 'calm',
-  activeTwin: 'both', // 'khush', 'khwaish', 'both'
+  activeTwin: 'both', // 'child1', 'child2', 'both'
   breatheActive: false,
   breatheTimer: null,
   breathePhase: 'inhale',
@@ -16,9 +16,9 @@ const state = {
   nebulizerTotalSeconds: 0,
   nebulizerBubblesInterval: null,
   
-  // Twins Daily Health Data (persisted in localStorage)
+  // Daily Health Data, two slots (persisted in localStorage)
   healthData: {
-    khush: {
+    child1: {
       vitD: false,
       multi: false,
       iron: false,
@@ -26,7 +26,7 @@ const state = {
       teethNight: false,
       lastMeds: []
     },
-    khwaish: {
+    child2: {
       vitD: false,
       multi: false,
       iron: false,
@@ -36,30 +36,8 @@ const state = {
     }
   },
   
-  // Custom Memories
-  memories: [
-    {
-      id: 1,
-      twin: 'Both',
-      date: 'Today',
-      text: 'Khush and Khwaish giggling together holding their little stuffed bears. Their little hands are so soft.',
-      tag: 'Sweet Moments'
-    },
-    {
-      id: 2,
-      twin: 'Khush',
-      date: 'Precious Memory',
-      text: 'Khush resting his head on Mama’s shoulder while drifting to sleep after a long cry. He feels completely safe in your arms.',
-      tag: 'Love Anchor'
-    },
-    {
-      id: 3,
-      twin: 'Khwaish',
-      date: 'Precious Memory',
-      text: 'Khwaish running to hug Mama’s knees with a giant smile, saying her little words. You are her favorite person in the entire world.',
-      tag: 'Love Anchor'
-    }
-  ]
+  // Custom Memories (starts empty, Mama adds her own)
+  memories: []
 };
 
 // Toddler Brain Wisdom (From Instagram Carousel & Child Psychology)
@@ -100,11 +78,11 @@ const toddlerBrainWisdom = [
     instead: 'Self-control is a 5-year journey. Every time you stay calm, you build their brain.'
   },
   {
-    tag: 'Twin Wisdom',
+    tag: 'Sharing',
     tagClass: 'tag-truth',
-    title: 'Khush & Khwaish Fighting Over One Toy',
+    title: 'Two Little Ones Fighting Over One Toy',
     quote: '“Toddlers do not have the neural wiring to share yet. To them, if another baby has it, it ceased to exist for them.”',
-    instead: 'Do not scold. Narrate: “Both want the truck! Let’s set a 2-minute timer, Khush first then Khwaish!”'
+    instead: 'Do not scold. Narrate: “Both want the truck! Let’s set a 2-minute timer, one turn each!”'
   }
 ];
 
@@ -116,7 +94,7 @@ const mealRecipes = [
     category: 'quick',
     tag: '⚡ 5-Minute',
     time: '5 mins',
-    desc: '1 ripe mashed banana + 1 egg + 2 tbsp oats flour. Cook small coin pancakes in ghee. Soft and easy for twins to self-feed!'
+    desc: '1 ripe mashed banana + 1 egg + 2 tbsp oats flour. Cook small coin pancakes in ghee. Soft and easy for little hands to self-feed!'
   },
   {
     id: 2,
@@ -140,7 +118,7 @@ const mealRecipes = [
     category: 'meals',
     tag: '✋ Finger Food',
     time: '15 mins',
-    desc: 'Whole wheat soft roti rolled with mild grated paneer and mashed potato. Cut into two twin-friendly rolls.'
+    desc: 'Whole wheat soft roti rolled with mild grated paneer and mashed potato. Cut into two small rolls little hands can hold.'
   },
   {
     id: 5,
@@ -164,7 +142,7 @@ const mealRecipes = [
     category: 'sick',
     tag: '🤧 Sick Day',
     time: '12 mins',
-    desc: 'Warm clear broth of yellow dal and boiled bottle gourd/carrot with a pinch of salt and cumin. Keeps twins hydrated.'
+    desc: 'Warm clear broth of yellow dal and boiled bottle gourd/carrot with a pinch of salt and cumin. Keeps them hydrated on a sick day.'
   },
   {
     id: 8,
@@ -269,7 +247,7 @@ function startBreatheCycle() {
       duration: 4000,
       circleClass: 'inhale',
       label: 'Breathe In',
-      prompt: 'Inhale calm... You are safe. Khush and Khwaish are safe.',
+      prompt: 'Inhale calm... You are safe. Your little ones are safe.',
       voice: 'Inhale peace. You are safe. Your babies are safe.'
     },
     {
@@ -362,7 +340,7 @@ function startSanctuaryTimer(minutes = 15) {
       if (window.mamaAudio) {
         mamaAudio.playSingingBowl(330, 6);
       }
-      alert('🌟 Your Sanctuary recharge is complete. You gave your nervous system peace. Khush & Khwaish are waiting for your warm smile!');
+      alert('🌟 Your Sanctuary recharge is complete. You gave your nervous system peace. Go back with a warm smile, Mama!');
     }
   }, 1000);
 }
@@ -403,10 +381,10 @@ function updateSanctuaryDisplay() {
   }
 }
 
-// Khushal Tag-Team Message Generator
-function sendKhushalSOS() {
+// Tag-Team Message Generator
+function sendHelpSOS() {
   const message = encodeURIComponent(
-    "Hi Khushal ❤️ Twins (Khush & Khwaish) and the house have overwhelmed my energy cup today. Could you please take over for 15-20 minutes so I can step back into our room and reset? Love you!"
+    "Hi ❤️ The little ones and the house have overwhelmed my energy cup today. Could you please take over for 15-20 minutes so I can step back into my room and reset? Love you!"
   );
   window.open(`https://wa.me/?text=${message}`, '_blank');
 }
@@ -428,11 +406,11 @@ function renderBrainWisdom() {
   `).join('');
 }
 
-// Twins Health Tracker (Khush & Khwaish)
+// Daily Health Tracker (two child slots)
 function selectTwin(twin) {
   state.activeTwin = twin;
-  document.getElementById('btnKhush').className = `twin-btn ${twin === 'khush' ? 'khush-active' : ''}`;
-  document.getElementById('btnKhwaish').className = `twin-btn ${twin === 'khwaish' ? 'khwaish-active' : ''}`;
+  document.getElementById('btnChild1').className = `twin-btn ${twin === 'child1' ? 'child1-active' : ''}`;
+  document.getElementById('btnChild2').className = `twin-btn ${twin === 'child2' ? 'child2-active' : ''}`;
   document.getElementById('btnBoth').className = `twin-btn ${twin === 'both' ? 'both-active' : ''}`;
   renderChecklist();
 }
@@ -441,7 +419,7 @@ function renderChecklist() {
   const container = document.getElementById('healthChecklist');
   if (!container) return;
 
-  const twinsToRender = state.activeTwin === 'both' ? ['khush', 'khwaish'] : [state.activeTwin];
+  const childrenToRender = state.activeTwin === 'both' ? ['child1', 'child2'] : [state.activeTwin];
 
   const items = [
     { key: 'vitD', name: 'Vitamin D3 Drops', dose: '1 dose daily (400 IU)' },
@@ -453,10 +431,10 @@ function renderChecklist() {
 
   let html = '';
 
-  twinsToRender.forEach(twinKey => {
-    const isKhush = twinKey === 'khush';
-    const twinName = isKhush ? 'Khush 👦' : 'Khwaish 👧';
-    const badgeClass = isKhush ? 'badge-khush' : 'badge-khwaish';
+  childrenToRender.forEach(twinKey => {
+    const isFirst = twinKey === 'child1';
+    const twinName = isFirst ? 'Baby 1 👶' : 'Baby 2 👶';
+    const badgeClass = isFirst ? 'badge-child1' : 'badge-child2';
 
     html += `
       <div style="margin-bottom: 18px;">
@@ -512,7 +490,7 @@ function logMedicineDose() {
 
   const record = {
     id: Date.now(),
-    twin: twinSelect === 'both' ? 'Both' : (twinSelect === 'khush' ? 'Khush' : 'Khwaish'),
+    twin: twinSelect === 'both' ? 'Both' : (twinSelect === 'child1' ? 'Baby 1' : 'Baby 2'),
     name: medName,
     dose: medDose || 'Standard Dose',
     time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -520,8 +498,8 @@ function logMedicineDose() {
   };
 
   if (twinSelect === 'both') {
-    state.healthData.khush.lastMeds.unshift(record);
-    state.healthData.khwaish.lastMeds.unshift(record);
+    state.healthData.child1.lastMeds.unshift(record);
+    state.healthData.child2.lastMeds.unshift(record);
   } else {
     state.healthData[twinSelect].lastMeds.unshift(record);
   }
@@ -539,12 +517,12 @@ function renderMedsHistory() {
   if (!container) return;
 
   const allMeds = [
-    ...(state.healthData.khush.lastMeds || []),
-    ...(state.healthData.khwaish.lastMeds || [])
+    ...(state.healthData.child1.lastMeds || []),
+    ...(state.healthData.child2.lastMeds || [])
   ].sort((a, b) => b.id - a.id).slice(0, 6);
 
   if (allMeds.length === 0) {
-    container.innerHTML = '<p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic;">No sick day medicines logged today. Twins are healthy!</p>';
+    container.innerHTML = '<p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic;">No medicines logged today.</p>';
     return;
   }
 
@@ -566,8 +544,8 @@ function renderMedsHistory() {
 
 function shareHealthReport() {
   const allMeds = [
-    ...(state.healthData.khush.lastMeds || []),
-    ...(state.healthData.khwaish.lastMeds || [])
+    ...(state.healthData.child1.lastMeds || []),
+    ...(state.healthData.child2.lastMeds || [])
   ].sort((a, b) => b.id - a.id).slice(0, 10);
 
   if (allMeds.length === 0) {
@@ -575,7 +553,7 @@ function shareHealthReport() {
     return;
   }
 
-  let text = "🩺 *Khush & Khwaish Medicine Log*\n\n";
+  let text = "🩺 *Medicine Log*\n\n";
   allMeds.forEach(m => {
     text += `• *${m.twin}*: ${m.name} (${m.dose}) at ${m.time} on ${m.date}\n`;
   });
@@ -626,7 +604,7 @@ function startNebulizer(minutes = 8) {
       if (window.mamaAudio) {
         mamaAudio.playSuccessChime();
       }
-      alert(`🎉 Wonderful job! Nebulizer session completed for ${twin === 'both' ? 'Khush & Khwaish' : (twin === 'khush' ? 'Khush' : 'Khwaish')}. Give them a big warm cuddle!`);
+      alert(`🎉 Wonderful job! Nebulizer session completed for ${twin === 'both' ? 'both children' : (twin === 'child1' ? 'Baby 1' : 'Baby 2')}. Give them a big warm cuddle!`);
     }
   }, 1000);
 }
@@ -746,7 +724,7 @@ function renderRecipes(category) {
 
 function pickRandomRecipe() {
   const random = mealRecipes[Math.floor(Math.random() * mealRecipes.length)];
-  alert(`✨ Today's Magic Pick for Khush & Khwaish:\n\n${random.title}\n⏱ Ready in: ${random.time}\n\n${random.desc}`);
+  alert(`✨ Today's Magic Pick:\n\n${random.title}\n⏱ Ready in: ${random.time}\n\n${random.desc}`);
 }
 
 // Memories & Love Vault
@@ -754,9 +732,18 @@ function renderMemories() {
   const container = document.getElementById('memoriesGrid');
   if (!container) return;
 
+  if (!state.memories || state.memories.length === 0) {
+    container.innerHTML = `
+      <div class="memory-card">
+        <p>Nothing saved here yet. Add one small moment from today: the silly thing they did, the word they said, the way they hugged you. On a hard day, this page is what you will read.</p>
+      </div>
+    `;
+    return;
+  }
+
   container.innerHTML = state.memories.map(m => `
     <div class="memory-card">
-      <div class="memory-date">For ${m.twin} • ${m.date}</div>
+      <div class="memory-date">${m.twin} • ${m.date}</div>
       <p>“${m.text}”</p>
       <span style="font-size: 0.72rem; background: var(--secondary-light); color: var(--secondary); padding: 2px 8px; border-radius: 10px; font-weight: 600;">${m.tag}</span>
     </div>
@@ -764,12 +751,12 @@ function renderMemories() {
 }
 
 function addCustomMemory() {
-  const text = prompt("Write a sweet moment or reminder of why you love Khush & Khwaish:");
+  const text = prompt("Write a sweet moment or reminder of why you love your little ones:");
   if (!text || text.trim() === '') return;
 
   const newMem = {
     id: Date.now(),
-    twin: 'Khush & Khwaish',
+    twin: 'Your little ones',
     date: 'Today',
     text: text.trim(),
     tag: 'Mama Note'
@@ -786,7 +773,7 @@ function loadStoredData() {
   try {
     const savedHealth = localStorage.getItem('mamanest_health');
     if (savedHealth) {
-      state.healthData = JSON.parse(savedHealth);
+      state.healthData = migrateHealthData(JSON.parse(savedHealth));
     }
     const savedMem = localStorage.getItem('mamanest_memories');
     if (savedMem) {
@@ -797,6 +784,28 @@ function loadStoredData() {
   }
 }
 
+// One blank slot for one child
+function blankHealthSlot() {
+  return { vitD: false, multi: false, iron: false, teethMorning: false, teethNight: false, lastMeds: [] };
+}
+
+// Older copies of the app saved each child under a named slot. Carry that data
+// into the two generic slots so nothing is lost on an update.
+function migrateHealthData(data) {
+  const out = { child1: blankHealthSlot(), child2: blankHealthSlot() };
+  if (!data || typeof data !== 'object') return out;
+  const slots = ['child1', 'child2'];
+  slots.forEach(k => {
+    if (data[k]) out[k] = Object.assign(blankHealthSlot(), data[k]);
+  });
+  const legacyKeys = Object.keys(data).filter(k => slots.indexOf(k) === -1);
+  slots.forEach((k, i) => {
+    if (data[k] || !legacyKeys[i]) return;
+    out[k] = Object.assign(blankHealthSlot(), data[legacyKeys[i]]);
+  });
+  return out;
+}
+
 function saveStoredData() {
   try {
     localStorage.setItem('mamanest_health', JSON.stringify(state.healthData));
@@ -804,6 +813,17 @@ function saveStoredData() {
   } catch (e) {
     console.log('Error saving to localStorage', e);
   }
+}
+
+// Privacy Note Modal
+function openPrivacyModal() {
+  const modal = document.getElementById('privacyModal');
+  if (modal) modal.classList.add('active');
+}
+
+function closePrivacyModal() {
+  const modal = document.getElementById('privacyModal');
+  if (modal) modal.classList.remove('active');
 }
 
 // Service Worker Registration for PWA Offline
@@ -828,7 +848,7 @@ function requestPersistentStorage() {
 function exportHealthBackup() {
   const data = {
     appName: 'MamaNest',
-    twins: 'Khush & Khwaish',
+    children: 'Baby 1 & Baby 2',
     health: state.healthData,
     memories: state.memories,
     exportedAt: new Date().toLocaleString()
@@ -854,7 +874,7 @@ function importHealthBackup() {
     reader.onload = evt => {
       try {
         const imported = JSON.parse(evt.target.result);
-        if (imported.health) state.healthData = imported.health;
+        if (imported.health) state.healthData = migrateHealthData(imported.health);
         if (imported.memories) state.memories = imported.memories;
         saveStoredData();
         renderChecklist();
