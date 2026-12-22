@@ -1,49 +1,47 @@
-# 🌸 MamaNest • Gentle Care for Khush & Khwaish
+# 🌸 MamaNest • Gentle care for Mama
 
-> **Created with Love from Khushal for his beloved Wife**  
-> Specially designed to ease the mental and emotional load of raising **twin toddlers** (Khush 👦 & Khwaish 👧, Born January 2, 2025) in a loving joint family alongside cousin Jainam.
-
----
-
-## 🌟 Why MamaNest Exists
-
-Taking care of twin toddlers in a joint family (with in-laws, brother, sister-in-law, and little Jainam) is doing three full-time jobs simultaneously. When babies cry, scream, throw things, or fight, a mother's nervous system naturally enters "fight-or-flight" (overstimulation / touched out / social anxiety under family scrutiny). In the heat of the moment, she snaps, blames them, or wants to escape—and immediately feels heavy mom-guilt.
-
-**MamaNest** is her personal, non-judgmental pocket sanctuary that reminds her:
-1. **She is NOT failing** — Raising twins in a joint home is an Olympic feat of endurance.
-2. **Toddler Brain Reality** — Before age 3, logic does NOT work. Crying and throwing are brain development, not defiance.
-3. **Pampering & Co-Regulation** — Why telling them to "stop crying" fails, why carrying them works like magic, and 6 gentle ways to soothe them.
-4. **🏡 Joint Family Haven & 3-Toddler Harmony** — Handling toy sharing and comparisons between Khush, Khwaish, and cousin Jainam.
-5. **Daily Twin Care Tracker** — Morning vitamins, D3 drops, iron, dental care, and sick-day medication logs with safety timers.
-6. **🌬️ Nebulizer Fun Station** — Interactive bubble-popping game to keep Khush & Khwaish happily distracted while wearing the nebulizer mask for colds.
-7. **🍲 What to Make for Them** — 5-minute easy meals, soft finger foods, and cold-soothing comfort foods with a "Pick for Me" button when tired.
-8. **❤️ The Love Vault** — A celebration of how tiny and blessed Khush and Khwaish are (1 year, 9 months old), with a special love note from Khushal explaining *Restraint Collapse*.
+A small, private web app for a mother raising little ones in a busy joint family. No accounts, no sign-up, no tracking. It installs on a phone like an app and works offline.
 
 ---
 
-## 🚀 How to Run
+## What is inside
 
-### Option 1: Double Click (Windows)
-Double-click `START_APP.bat` in the `MamaNest` folder.
+Five tabs along the bottom:
 
-### Option 2: Command Line
+1. **Calm** — a one-tap nervous system reset: 4-7-8 breathing circle, singing bowl, a 4-step grounding rule for the moment before you shout, and a guilt-free 15-minute recharge timer. A second panel explains why toddlers cry and gives six gentle ways to settle them.
+2. **Wisdom** — the toddler brain explained (it is development, not defiance), plus a playbook for a joint household: toy disputes between children, and how to shield your child from cousin comparisons and "perfect bahu" pressure.
+3. **Health** — a daily checklist for each child (vitamin D3, multivitamin, iron, morning and bedtime dental care), a sick-day medicine log with a WhatsApp share for the doctor, and 1-click backup and restore of everything you have saved.
+4. **Food** — quick toddler meal and snack ideas with a "Pick For Me" button for tired evenings.
+5. **Love** — a memory vault where you save the small moments worth keeping, plus a note for the days when everything feels like too much.
+
+Health, vitamin, nebulizer and food content is general guidance for parents, not medical advice. Doses and treatment always come from your paediatrician.
+
+## Privacy
+
+No accounts, no analytics, no ads, no server. Vitamin ticks, medicine logs and saved memories live in the browser's local storage on the device itself. Use **Backup Data** in the Health tab now and then, because clearing browser data removes them.
+
+## How to run it
+
+### Option 1: Double click (Windows)
+Double-click `START_APP.bat`.
+
+### Option 2: Command line
 ```bash
 node server.js
 ```
 
-The app will open automatically at:
+It opens at:
 - **On this computer:** `http://localhost:3456`
-- **On Wife's Phone via Wi-Fi:** `http://<Your-Local-IP>:3456` (shown in terminal)
+- **On a phone on the same Wi-Fi:** the address the terminal prints
+
+## Install it on a phone
+
+1. Open the page in the phone's browser (Safari on iPhone, Chrome on Android).
+2. **iPhone (Safari):** Share ➡️ **Add to Home Screen**.
+3. **Android (Chrome):** the three dots (⋮) ➡️ **Install app** (or **Add to Home screen**).
+
+It then sits on the home screen like any app and opens offline.
 
 ---
 
-## 📱 How Wife Can Install on Her Phone (PWA)
-1. Ensure both computer and phone are connected to the same home Wi-Fi.
-2. Open the phone's browser (Safari on iPhone or Chrome on Android) and enter the Wi-Fi link.
-3. **iPhone (Safari):** Tap the Share button (square with arrow) ➡️ **"Add to Home Screen"**.
-4. **Android (Chrome):** Tap the three dots (⋮) ➡️ **"Install app"** or **"Add to Home screen"**.
-5. MamaNest will now sit on her home screen just like an App Store / Play Store app!
-
----
-
-*“Children copy what you do, not what you say. Less talking. More showing. You are not failing.”* ❤️
+*"Children copy what you do, not what you say. Less talking. More showing. You are not failing."* ❤️
