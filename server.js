@@ -2,7 +2,7 @@
  * MamaNest Zero-Dependency Local Server
  * Run with: node server.js
  * Automatically opens in your browser and displays local Wi-Fi IP
- * so your wife can open and install it directly on her phone!
+ * so you can open and install it directly on your phone!
  */
 
 const http = require('http');
@@ -76,10 +76,10 @@ server.listen(PORT, '0.0.0.0', () => {
   const phoneUrl = `http://${localIp}:${PORT}`;
 
   console.log('\n======================================================');
-  console.log('   🌸  MAMANEST - GENTLE CARE FOR KHUSH & KHWAISH  🌸');
+  console.log('   🌸  MAMANEST - GENTLE CARE FOR MAMA  🌸');
   console.log('======================================================');
   console.log(`\n💻 Opening on this computer: ${localUrl}`);
-  console.log(`📱 Open on Wife's Phone via Wi-Fi: ${phoneUrl}`);
+  console.log(`📱 Open on your phone via Wi-Fi: ${phoneUrl}`);
   console.log('\n💡 Tip: On iPhone (Safari) tap "Share" -> "Add to Home Screen"');
   console.log('   On Android (Chrome) tap "⋮" -> "Install app" or "Add to Home screen"\n');
   console.log('Press Ctrl+C to stop the server anytime.\n');
