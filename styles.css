@@ -7,10 +7,10 @@
   --secondary-light: #EBF4F0;
   --accent-gold: #F4A261;
   --accent-warm: #E76F51;
-  --khush-blue: #3B82F6;
-  --khush-light: #EFF6FF;
-  --khwaish-pink: #EC4899;
-  --khwaish-light: #FDF2F8;
+  --child1-blue: #3B82F6;
+  --child1-light: #EFF6FF;
+  --child2-pink: #EC4899;
+  --child2-light: #FDF2F8;
   --bg-sand: #FAF7F2;
   --bg-card: #FFFFFF;
   --text-dark: #2D3142;
@@ -103,15 +103,15 @@ body {
   gap: 3px;
 }
 
-.badge-khush {
-  background: var(--khush-light);
-  color: var(--khush-blue);
+.badge-child1 {
+  background: var(--child1-light);
+  color: var(--child1-blue);
   border: 1px solid rgba(59, 130, 246, 0.25);
 }
 
-.badge-khwaish {
-  background: var(--khwaish-light);
-  color: var(--khwaish-pink);
+.badge-child2 {
+  background: var(--child2-light);
+  color: var(--child2-pink);
   border: 1px solid rgba(236, 72, 153, 0.25);
 }
 
@@ -585,7 +585,7 @@ body {
   line-height: 1.45;
 }
 
-/* Twins Health Tracker (Khush & Khwaish) */
+/* Daily Health Tracker (two child slots) */
 .twins-selector {
   display: flex;
   gap: 8px;
@@ -609,16 +609,16 @@ body {
   transition: all 0.2s;
 }
 
-.twin-btn.khush-active {
-  border-color: var(--khush-blue);
-  background: var(--khush-light);
-  color: var(--khush-blue);
+.twin-btn.child1-active {
+  border-color: var(--child1-blue);
+  background: var(--child1-light);
+  color: var(--child1-blue);
 }
 
-.twin-btn.khwaish-active {
-  border-color: var(--khwaish-pink);
-  background: var(--khwaish-light);
-  color: var(--khwaish-pink);
+.twin-btn.child2-active {
+  border-color: var(--child2-pink);
+  background: var(--child2-light);
+  color: var(--child2-pink);
 }
 
 .twin-btn.both-active {
@@ -823,7 +823,7 @@ body {
   color: var(--text-dark);
 }
 
-.husband-note {
+.heart-note {
   background: linear-gradient(135deg, #FFF0EC, #FFF5F2);
   border: 1px solid rgba(224, 122, 95, 0.25);
   border-radius: var(--radius-md);
@@ -831,7 +831,7 @@ body {
   margin-top: 16px;
 }
 
-.husband-note h3 {
+.heart-note h3 {
   color: var(--primary-dark);
   display: flex;
   align-items: center;
@@ -840,8 +840,33 @@ body {
   margin-bottom: 6px;
 }
 
-.husband-note p {
+.heart-note p {
   font-size: 0.86rem;
   color: var(--text-dark);
   line-height: 1.55;
+}
+
+/* Footer + privacy link */
+.app-footer {
+  max-width: 800px;
+  margin: 0 auto 86px;
+  padding: 0 14px 18px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-link {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.76rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  text-decoration: underline;
 }
