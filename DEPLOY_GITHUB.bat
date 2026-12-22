@@ -12,7 +12,7 @@ echo Opening https://github.com/new in your browser...
 start https://github.com/new
 echo.
 echo Step 2: After creating the repo, copy the repository URL
-echo         (e.g., https://github.com/rishabhmaverick2016-eng/mamanest.git)
+echo         (e.g., https://github.com/your-username/mamanest.git)
 echo.
 set /p REPO_URL="Paste GitHub Repo URL here: "
 if "%REPO_URL%"=="" goto end
@@ -29,7 +29,7 @@ if %ERRORLEVEL% EQU 0 (
     echo ==========================================================
     echo SUCCESS! Files pushed to GitHub!
     echo.
-    echo FINAL STEP to activate your free 24/7 link for your Wife:
+    echo FINAL STEP to activate your free 24/7 link:
     echo 1. Open your repository on GitHub.
     echo 2. Click "Settings" (gear icon) -^> "Pages" (left sidebar).
     echo 3. Under "Branch", select "main" and click "Save".
@@ -37,7 +37,7 @@ if %ERRORLEVEL% EQU 0 (
     echo Within 1 minute, GitHub will give you a live HTTPS link, e.g.:
     echo https://YourUsername.github.io/mamanest/
     echo.
-    echo Send that link to your wife to add to her phone home screen!
+    echo Open that link on your phone and add it to the home screen!
     echo ==========================================================
 ) else (
     echo.
